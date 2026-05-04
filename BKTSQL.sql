@@ -122,3 +122,25 @@ where booking_date between '2025-11-01' and '2025-12-15';
 select customer_id,full_name
 from customers
 order by full_name asc;
+
+-- nang cao 
+-- 1
+select b.booking_id,b.movie_id,b.booking_date,seat_number, c.full_name, c.customer_type
+from bookings b
+join customers c on b.customer_id = c.customer_id
+where c.customer_type = 'VIP';
+-- 2 
+select m.genre ,count(m.genre)
+from movies m
+group by m.genre;
+-- 3
+select c.customer_id, c.full_name, count(b.booking_id) as total_bookings
+from customers c
+left join bookings b on c.customer_id = b.customer_id
+group by c.customer_id, c.full_name;
+-- 5
+select c.customer_id, c.full_name, sum(p.amount) as total_paid
+from customers c
+join bookings b on c.customer_id = b.customer_id
+join payments p on b.booking_id = p.booking_id
+group by c.customer_id, c.full_name;
